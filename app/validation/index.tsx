@@ -1,22 +1,20 @@
 import DrawerNav from "@/components/DrawerNav/DrawerNav";
+import {
+  LoginRequestSchema,
+  RegisterRequestSchema,
+} from "@jmejiamu01/app-contracts";
 import React, { useState } from "react";
 import { Alert, Button, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { z } from "zod";
 
 const API_BASE_URL = "http://localhost:4000";
-
-const AuthSchema = z.object({
-  email: z.email(),
-  password: z.string().min(8),
-});
 
 export default function ValidationScreen() {
   const [email, setEmail] = useState("test@test.com");
   const [password, setPassword] = useState("1234");
 
   async function register() {
-    const result = AuthSchema.safeParse({ email, password });
+    const result = RegisterRequestSchema.safeParse({ email, password });
 
     if (!result.success) {
       const messages = result.error?.issues.map((i) => i.message).join(", ");
@@ -44,7 +42,7 @@ export default function ValidationScreen() {
   }
 
   async function login() {
-    const result = AuthSchema.safeParse({ email, password });
+    const result = LoginRequestSchema.safeParse({ email, password });
 
     if (!result.success) {
       const messages = result.error?.issues.map((i) => i.message).join(", ");
